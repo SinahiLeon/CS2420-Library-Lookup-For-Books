@@ -114,11 +114,12 @@ public class Library {
 	 */
 	public int lookup(long isbn) {
 		for(LibraryBook book : library) 
-		{
-			if(book.getIsbn() == isbn) {
+		
+			if(book.getIsbn() == isbn) 
+			
 				return book.getPatron();
-			}
-		}
+			
+		
 		return -1;
 	}
 
