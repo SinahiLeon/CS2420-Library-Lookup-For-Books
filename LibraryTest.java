@@ -63,33 +63,33 @@ public class LibraryTest {
 	public void testTinyLibraryLookupISBN() {
 		assertEquals(-1, tinyLibrary.lookup(9780330351690L));
 	}
-//	
-//	@Test
-//	public void testTinyLibraryLookupPatron() {
-//		tinyLibrary.checkOut(9780330351690L, 123, 10, 1, 2024);
-//		ArrayList<LibraryBook> booksCheckedOut = tinyLibrary.lookup(123);
-//		
-//		assertNotNull(booksCheckedOut);
-//		assertEquals(1, booksCheckedOut.size());
-//		assertEquals(new Book(9780330351690L, "Krakauer", "Jon", "Into the Wild"), booksCheckedOut.get(0));
-//		assertEquals(123, booksCheckedOut.get(0).getPatron());
-//	}
-//
-//	@Test
-//	public void testTinyLibraryCheckOut() {
-//		assertTrue(tinyLibrary.checkOut(9780330351690L, 123, 10, 1, 2024));
-//	}
-//
-//	@Test
-//	public void testTinyLibraryCheckInISBN() {
-//		tinyLibrary.checkOut(9780330351690L, 123, 10, 1, 2024);
-//		assertTrue(tinyLibrary.checkIn(9780330351690L));
-//	}
-//
-//	@Test
-//	public void testTinyLibraryCheckInPatron() {
-//		assertFalse(tinyLibrary.checkIn(123));
-//	}
+	
+	@Test
+	public void testTinyLibraryLookupPatron() {
+		tinyLibrary.checkOut(9780330351690L, 123, 10, 1, 2024);
+		ArrayList<LibraryBook> booksCheckedOut = tinyLibrary.lookup(123);
+		
+		assertNotNull(booksCheckedOut);
+		assertEquals(1, booksCheckedOut.size());
+		assertEquals(new Book(9780330351690L, "Krakauer", "Jon", "Into the Wild"), booksCheckedOut.get(0));
+		assertEquals(123, booksCheckedOut.get(0).getPatron());
+	}
+
+	@Test
+	public void testTinyLibraryCheckOut() {
+		assertTrue(tinyLibrary.checkOut(9780330351690L, 123, 10, 1, 2024));
+	}
+
+	@Test
+	public void testTinyLibraryCheckInISBN() {
+		tinyLibrary.checkOut(9780330351690L, 123, 10, 1, 2024);
+		assertTrue(tinyLibrary.checkIn(9780330351690L));
+	}
+
+	@Test
+	public void testTinyLibraryCheckInPatron() {
+		assertFalse(tinyLibrary.checkIn(123));
+	}
 	
 	// TODO: Add tests for smallLibrary.
 }
