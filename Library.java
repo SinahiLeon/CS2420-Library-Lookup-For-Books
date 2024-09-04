@@ -10,7 +10,7 @@ import java.util.Scanner;
 /**
  * This class represents a library, which is a collection of library books.
  * 
- * @author CS 2420 course staff and Khanak Dhull, Sinahi Leon
+ * @author CS 2420 course staff, Khanak Dhull, and Sinahi Leon
  * @version August 29, 2024
  */
 public class Library {
@@ -28,10 +28,10 @@ public class Library {
 	 * Adds the book, with the given ISBN, author, and title information, to this
 	 * library. Assumes there is no possibility of duplicate library books.
 	 * 
-	 * @param isbn - ISBN of the book to be added
-	 * @param authorSurname - surname of the author of the book to be added
+	 * @param isbn            - ISBN of the book to be added
+	 * @param authorSurname   - surname of the author of the book to be added
 	 * @param authorOtherName - other name of the author of the book to be added
-	 * @param title - title of the book to be added
+	 * @param title           - title of the book to be added
 	 */
 	public void add(long isbn, String authorSurname, String authorOtherName, String title) {
 		this.library.add(new LibraryBook(isbn, authorSurname, authorOtherName, title));
@@ -64,39 +64,37 @@ public class Library {
 		try (Scanner fileIn = new Scanner(new File(filename))) {
 			int lineNum = 1;
 
-			while(fileIn.hasNextLine()) {
+			while (fileIn.hasNextLine()) {
 				String line = fileIn.nextLine();
 
 				try (Scanner lineIn = new Scanner(line)) {
 					lineIn.useDelimiter("\\t");
 
-					if(!lineIn.hasNextLong())
+					if (!lineIn.hasNextLong())
 						throw new ParseException("ISBN", lineNum);
 					long isbn = lineIn.nextLong();
 
-					if(!lineIn.hasNext())
+					if (!lineIn.hasNext())
 						throw new ParseException("Author", lineNum);
 					String author = lineIn.next();
 					String[] authorNames = author.split(", ");
-					if(authorNames.length != 2)
+					if (authorNames.length != 2)
 						throw new ParseException("Author", lineNum);
 
-					if(!lineIn.hasNext())
+					if (!lineIn.hasNext())
 						throw new ParseException("Title", lineNum);
 					String title = lineIn.next();
 
 					toBeAdded.add(new LibraryBook(isbn, authorNames[0], authorNames[1], title));
 
 					lineNum++;
-				}
-				catch (ParseException e) {
+				} catch (ParseException e) {
 					System.err.println(e.getLocalizedMessage() + " formatted incorrectly at line " + e.getErrorOffset()
 							+ ". Nothing added to the library.");
 					return;
 				}
 			}
-		}
-		catch (FileNotFoundException e) {
+		} catch (FileNotFoundException e) {
 			System.err.println(e.getMessage() + " Nothing added to the library.");
 			return;
 		}
@@ -113,13 +111,13 @@ public class Library {
 	 * @param isbn - ISBN of the book to be looked up
 	 */
 	public int lookup(long isbn) {
-		for(LibraryBook book : library) 
-		
-			if(book.getIsbn() == isbn) 
-			
+
+		for (LibraryBook book : library) {
+			if (book.getIsbn() == isbn) {
 				return book.getPatron();
-			
-		
+			}
+		}
+
 		return -1;
 	}
 
@@ -132,13 +130,14 @@ public class Library {
 	 *               accessed
 	 */
 	public ArrayList<LibraryBook> lookup(int patron) {
+
 		ArrayList<LibraryBook> checkedOutBooks = new ArrayList<>();
-		for(LibraryBook book : library) {
-			if(book.getPatron() == patron) {
-				checkedOutBooks.add(book); 
+		for (LibraryBook book : library) {
+			if (book.getPatron() == patron) {
+				checkedOutBooks.add(book);
 			}
-			
 		}
+
 		return checkedOutBooks;
 	}
 
@@ -148,29 +147,31 @@ public class Library {
 	 * returns false. If the book with the specified ISBN is already checked out,
 	 * returns false. Otherwise, returns true.
 	 * 
-	 * @param isbn - ISBN of the library book to be checked out
-	 * @param patron - id of the patron who checking this book out of the library
+	 * @param isbn    - ISBN of the library book to be checked out
+	 * @param patron  - id of the patron who checking this book out of the library
 	 * @param dueDate - date when this book is due to be returned to the library
-	 * @param month - month (as number) when this book is due to be returned to
+	 * @param month   - month (as number) when this book is due to be returned to
 	 *                the library
-	 * @param day - day when this book is due to be returned to the library
-	 * @param year - year when this book is due to be returned to the library
+	 * @param day     - day when this book is due to be returned to the library
+	 * @param year    - year when this book is due to be returned to the library
 	 */
 	public boolean checkOut(long isbn, int patron, int month, int day, int year) {
-		for(LibraryBook book : library) 
-		{
-			if(book.getIsbn() == isbn) {
-				if(book.getPatron() != -1) {
-					return false; 
-				}else {
-					book.patron = patron; 
-					book.dueDate = new GregorianCalendar(month, day, year); 
-					return true; 
+
+		for (LibraryBook book : library) {
+			if (book.getIsbn() == isbn) {
+				if (book.isThisBookCheckedOut()) { // If book is already checked out, return false
+					return false;
+				} else {
+					GregorianCalendar dueDate = new GregorianCalendar(year, month - 1, day); // Months start at January
+																								// = 0
+					book.checkingOutBook(patron, dueDate);
+					return true;
 				}
-					
+
 			}
 		}
-		return false;
+
+		return false; // Book was not found in library
 	}
 
 	/**
@@ -185,18 +186,19 @@ public class Library {
 	 * @param isbn - ISBN of the book to be given back to the library
 	 */
 	public boolean checkIn(long isbn) {
-		for(LibraryBook book : library) 
-		{
-			if(book.getIsbn() == isbn) {
-				if(book.patron == -1) {
-					return false; 
-				}else {
-				book.checkingInBook(); 
-				return true; 
+
+		for (LibraryBook book : library) {
+			if (book.getIsbn() == isbn) {
+				if (!book.isThisBookCheckedOut()) {
+					return false; // Meaning the book is not checked out yet
+				} else {
+					book.checkingInBook();
+					return true;
 				}
 			}
 		}
-		return false;
+
+		return false; // Book was not found in library
 	}
 
 	/**
@@ -210,14 +212,15 @@ public class Library {
 	 * @param patron - id of the patron returning all books to the library
 	 */
 	public boolean checkIn(int patron) {
-		boolean found = false; 
-		for(LibraryBook book : library){
-			if(book.getPatron() == patron) {
-				book.checkingInBook(); 
-				found = true; 
+		boolean foundCheckedBook = false;
+		for (LibraryBook book : library) {
+			if (book.getPatron() == patron) {
+				book.checkingInBook();
+				foundCheckedBook = true;
+
 			}
-			
 		}
-		return found;
+
+		return foundCheckedBook;
 	}
 }
