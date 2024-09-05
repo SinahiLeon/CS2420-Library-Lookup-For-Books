@@ -4,7 +4,9 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.text.ParseException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.GregorianCalendar;
+import java.util.List;
 import java.util.Scanner;
 
 
@@ -127,7 +129,7 @@ public class LibraryGeneric<Type> {
 
 		ArrayList<LibraryBookGeneric<Type>> checkedOutBooks = new ArrayList<LibraryBookGeneric<Type>>();
 		for (LibraryBookGeneric<Type> book : library) {
-			if (book.getPatron() == patron) {
+			if (book.getPatron()!= null && book.getPatron().equals(patron)) {
 				checkedOutBooks.add(book);
 			}
 		}
@@ -208,7 +210,7 @@ public class LibraryGeneric<Type> {
 	public boolean checkIn(Type patron) {
 		boolean foundCheckedBook = false;
 		for (LibraryBookGeneric<Type> book : library) {
-			if (book.getPatron() == patron) {
+			if (book.getPatron() != null && book.getPatron().equals(patron)) {
 				book.checkingInBook();
 				foundCheckedBook = true;
 
@@ -217,5 +219,29 @@ public class LibraryGeneric<Type> {
 
 		return foundCheckedBook;
 	}
+
+
+
+/**
+ * Performs a SELECTION SORT on a given list of library books.
+ * 
+ * 1. Finds the smallest item in the list. 
+ * 2. Swaps the smallest item with the first item in the list. 
+ * 3. Reconsiders the list to be the remaining unsorted portion (second item to Nth item) and repeats steps 1, 2, and 3.
+ *
+ * @param list - list of library books to be sorted
+ * @param cmp - Comparator defining how to compare library books
+ */
+private static <InnerType> void sort(List<LibraryBookGeneric<InnerType>> list, Comparator<LibraryBookGeneric<InnerType>> cmp) {
+   for(int i = 0; i < list.size() - 1; i++) {
+      int j, minIndex;
+      for(j = i + 1, minIndex = i; j < list.size(); j++)
+         if(cmp.compare(list.get(j), list.get(minIndex)) < 0)
+            minIndex = j;
+      LibraryBookGeneric<InnerType> temp = list.get(i);
+      list.set(i, list.get(minIndex));
+      list.set(minIndex, temp);
+   }
 }
 
+}
