@@ -3,25 +3,25 @@ package assign02;
 import java.util.GregorianCalendar;
 
 /**
- * This class represents a Library book with an isbn, the author surname and
- * their other name, and a title.
+ * This class extends Book and represents a library book that can be checked out
+ * and returned by a patron of type generic. Along with inheriting from the Book
+ * class, functionality was added to track the status of a book and its due
+ * date.
  * 
  * @author Khanak Dhull and Sinahi Leon
  * @version September 5, 2024
  */
- 
+
 public class LibraryBookGeneric<Type> extends Book {
-	
-	private Type checkedOutByPatron; 
+
+	private Type checkedOutByPatron;
 	private GregorianCalendar dueDate;
-	
+
 	public LibraryBookGeneric(long isbn, String authorSurname, String authorOtherName, String title) {
 		super(isbn, authorSurname, authorOtherName, title);
 		this.checkedOutByPatron = null; // -1 means the book is not checked out
-		this.dueDate = null; 
+		this.dueDate = null;
 	}
-	
-	
 
 	public Type getPatron() {
 		return this.checkedOutByPatron;
