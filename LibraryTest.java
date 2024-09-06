@@ -116,14 +116,14 @@ public class LibraryTest {
 		tinyLibrary.checkOut(9780330351690L, 123, 10, 1, 2024);
 		tinyLibrary.checkOut(9780374292799L, 123, 10, 1, 2024);
 		ArrayList<LibraryBook> booksCheckedOut = tinyLibrary.lookup(123);
-		assertEquals(2, booksCheckedOut.size()); // Checking out multiple books for a single patron
+		assertEquals(2, booksCheckedOut.size()); // Checking out multiple books for 1 patron
 	}
 
 	@Test
 	public void testLibraryBookCheckInByPatron() {
 		tinyLibrary.checkOut(9780330351690L, 123, 10, 1, 2024);
-		assertTrue(tinyLibrary.checkIn(123)); // Checking in all books for a patron
+		assertTrue(tinyLibrary.checkIn(123)); // Checking in all books for the patron
 		ArrayList<LibraryBook> booksCheckedOut = tinyLibrary.lookup(123);
-		assertEquals(0, booksCheckedOut.size()); // Patron should have no books checked out
+		assertEquals(0, booksCheckedOut.size()); // Patron should have 0 books checked out
 	}
 }
