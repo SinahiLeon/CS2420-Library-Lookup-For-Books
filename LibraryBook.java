@@ -3,14 +3,17 @@ package assign02;
 import java.util.GregorianCalendar;
 
 /**
- * This class represents a Library book with an isbn, the author surname and
- * their other name, and a title.
+ * This class represents a library book that can be checked out and returned by
+ * a patron. LibraryBook extends the Book class and adds to it to track the
+ * status on if the book is checked out and when it is due.
  * 
  * @author Khanak Dhull and Sinahi Leon
  * @version September 3, 2024
  */
 public class LibraryBook extends Book {
+
 	private int checkedOutByPatron;
+
 	private GregorianCalendar dueDate;
 
 	public LibraryBook(long isbn, String authorSurname, String authorOtherName, String title) {
