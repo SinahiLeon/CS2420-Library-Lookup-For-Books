@@ -2,6 +2,13 @@ package assign02;
 
 import java.util.Comparator;
 
+/**
+ * This class implements the Comparator interface to make a custom comparison
+ * for LibraryBookGeneric objects
+ * 
+ * @author Khanak Dhull and Sinahi Leon
+ * 
+ */
 public class OrderByAuthor<Type> implements Comparator<LibraryBookGeneric<Type>> {
 
 	@Override
@@ -11,5 +18,6 @@ public class OrderByAuthor<Type> implements Comparator<LibraryBookGeneric<Type>>
 			return firstBook.getTitle().compareTo(secondBook.getTitle());
 		}
 		return lastNameComparison; // If last names are different, return this comparison
+
 	}
 }
